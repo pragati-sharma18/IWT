@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Responsive Navigation</title>
+<style>
+nav {
+    display: flex;
+    justify-content: center;
+    background: teal;
+    flex-wrap: wrap;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 20px;
+}
+nav a:hover {
+    background: darkslategray;
+}
+@media (max-width: 500px) {
+    nav {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+<body>
+<h2>Responsive Navigation</h2>
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+</nav>
+</body>
+</html>
