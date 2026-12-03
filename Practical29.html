@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dropdown Menu</title>
+<style>
+.menu {
+    position: relative;
+    display: inline-block;
+}
+.button {
+    background: teal;
+    color: white;
+    padding: 12px 20px;
+}
+.content {
+    display: none;
+    position: absolute;
+    background: lightgray;
+    min-width: 150px;
+}
+.content a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+}
+.menu:hover .content {
+    display: block;
+}
+.content a:hover {
+    background: orange;
+}
+</style>
+</head>
+<body>
+<h2>Dropdown Menu</h2>
+<div class="menu">
+    <div class="button">Select Menu</div>
+    <div class="content">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </div>
+</div>
+</body>
+</html>
