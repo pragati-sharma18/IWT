@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CSS Filter Effects</title>
+<style>
+.gallery {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+img {
+    width: 180px;
+    height: 140px;
+    object-fit: cover;
+}
+.gray {
+    filter: grayscale(100%);
+}
+.blur {
+    filter: blur(3px);
+}
+.bright {
+    filter: brightness(150%);
+}
+</style>
+</head>
+<body>
+<h2>CSS Image Filters</h2>
+<div class="gallery">
+    <img src="https://picsum.photos/id/101/300/200" alt="Original">
+    <img class="gray" src="https://picsum.photos/id/102/300/200" alt="Grayscale">
+    <img class="blur" src="https://picsum.photos/id/103/300/200" alt="Blur">
+    <img class="bright" src="https://picsum.photos/id/104/300/200" alt="Bright">
+</div>
+</body>
+</html>
