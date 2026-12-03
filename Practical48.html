@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CSS Tooltip</title>
+<style>
+.tooltip {
+    position: relative;
+    display: inline-block;
+    margin: 50px;
+}
+.tip {
+    visibility: hidden;
+    background: black;
+    color: white;
+    padding: 8px;
+    position: absolute;
+    bottom: 130%;
+    left: 0;
+    white-space: nowrap;
+}
+.tooltip:hover .tip {
+    visibility: visible;
+}
+</style>
+</head>
+<body>
+<h2>CSS Tooltip Example</h2>
+<div class="tooltip">
+    Hover Here
+    <span class="tip">This is a tooltip!</span>
+</div>
+</body>
+</html>
