@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Image Overlay</title>
+<style>
+.container {
+    position: relative;
+    width: 300px;
+}
+.container img {
+    width: 100%;
+    display: block;
+}
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: 0.5s;
+}
+.container:hover .overlay {
+    opacity: 1;
+}
+</style>
+</head>
+<body>
+<h2>Image Overlay Effect</h2>
+<div class="container">
+    <img src="https://picsum.photos/300/200" alt="Nature">
+    <div class="overlay">Beautiful Nature</div>
+</div>
+</body>
+</html>
