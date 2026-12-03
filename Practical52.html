@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Pseudo Elements</title>
+
+    <style>
+        h2::before {
+            content: "★ ";
+            color: orange;
+        }
+
+        h2::after {
+            content: " ★";
+            color: orange;
+        }
+
+        p::first-letter {
+            font-size: 30px;
+            color: teal;
+            font-weight: bold;
+        }
+
+        p::first-line {
+            background-color: lightyellow;
+        }
+
+        li::marker {
+            color: red;
+        }
+
+        input::placeholder {
+            color: teal;
+        }
+
+        ::selection {
+            background-color: teal;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>CSS Pseudo-elements</h2>
+
+    <p>
+        CSS pseudo-elements are used to style
+        specific parts of an HTML element.
+        They help create attractive webpages.
+    </p>
+
+    <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>Web Design</li>
+    </ul>
+
+    <input type="text" placeholder="Enter your name">
+
+</body>
+</html>
