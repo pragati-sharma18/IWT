@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Responsive Cards</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: white;
+            width: 220px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px gray;
+        }
+
+        .card h3 {
+            color: teal;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Our Courses</h2>
+
+    <div class="container">
+
+        <div class="card">
+            <h3>Computer Science</h3>
+            <p>Learn programming and software development.</p>
+        </div>
+
+        <div class="card">
+            <h3>Information Technology</h3>
+            <p>Explore modern information systems.</p>
+        </div>
+
+        <div class="card">
+            <h3>Electronics</h3>
+            <p>Study circuits and electronic systems.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
