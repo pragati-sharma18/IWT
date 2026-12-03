@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Variables</title>
+    <style>
+        :root {
+            --main-color: teal;
+            --box-color: lightblue;
+            --spacing: 20px;
+        }
+
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--main-color);
+        }
+
+        .box {
+            background-color: var(--box-color);
+            padding: var(--spacing);
+            margin: var(--spacing);
+            border-radius: 10px;
+        }
+
+        button {
+            background-color: var(--main-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>CSS Variables</h1>
+
+    <div class="box">
+        <h2>Welcome to CSS</h2>
+        <p>CSS variables store reusable values.</p>
+        <button>Click Me</button>
+    </div>
+
+</body>
+</html>
