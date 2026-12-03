@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Pseudo-classes for Beginners</title>
+
+  <style>
+    /* default and common style for entire page ===== */
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      max-width: 750px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f4f6f8;
+      color: #222;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    section {
+      background-color: white;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 15px 20px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #1a4d80;
+    }
+
+    code {
+      background-color: #eee;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    /* ===== 1. Link pseudo-classes ===== */
+    /* Keep this order: link, visited, hover, active */
+    .demo-link:link {
+      color: blue;                 /* a link not yet visited */
+    }
+    .demo-link:visited {
+      color: rgb(228, 48, 204);               /* a link already visited */
+    }
+    .demo-link:hover {
+      color: rgb(42, 115, 44);                  /* mouse pointer is over the link */
+    }
+    .demo-link:active {
+      color: orange;               /* link is being clicked */
+    }
+
+    /* ===== 2. Hover and active states on a button ===== */
+    .demo-button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      background-color: #1a4d80;
+      color: white;
+      cursor: pointer;
+    }
+    .demo-button:hover {
+      background-color: #2e7d32;
+    }
+    .demo-button:active {
+      transform: scale(0.6);      /* button shrinks to 80% of its original size */
+    }
+
+    /* ===== 3. Focus ===== */
+    .focus-box {
+      display: block;
+      padding: 8px;
+      margin-bottom: 10px;
+      border: 2px solid #999;
+      border-radius: 4px;
+    }
+    .focus-box:focus {
+      border-color: #1976d2;
+      background-color: #e3f2fd;
+    }
+
+    /* ===== 4. Checked ===== */
+    /* The + sign selects the label that comes just after the input */
+    input:checked + label {
+      color: green;
+      font-weight: bold;
+    }
+
+    /* ===== 5. Enabled and disabled ===== */
+    .state-box:enabled {
+      border: 2px solid green;
+      padding: 6px;
+    }
+    .state-box:disabled {
+      border: 2px dashed gray;
+      background-color: #ddd;
+      padding: 6px;
+    }
+
+    /* ===== 6. Required, valid and invalid ===== */
+    .check-box {
+      padding: 8px;
+      border: 2px solid #999;
+      border-radius: 4px;
+    }
+    .check-box:required {
+      border-left-width: 8px;      /* thick left edge = must be filled */
+    }
+    .check-box:valid {
+      border-color: green;
+    }
+    .check-box:invalid {
+      border-color: red;
+    }
+
+    /* ===== 7. First, last and nth child ===== */
+    .fruit-list li:first-child {
+      color: green;
+      font-weight: bold;
+    }
+    .fruit-list li:last-child {
+      color: red;
+      font-weight: bold;
+    }
+    .fruit-list li:nth-child(3) {
+      text-decoration: underline;  /* only the 3rd item */
+    }
+
+    table {
+      width: 100%;
+      border: 2px solid #be0a0a;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid #999;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #1a4d80;
+      color: white;
+    }
+    tbody tr:nth-child(odd) {
+      background-color: #ffffff;
+    }
+    tbody tr:nth-child(even) {
+      background-color: #dbe9f6;
+    }
+    tbody tr:hover {
+      background-color: #fff3b0;
+    }
+
+    /* ===== 8. First of type ===== */
+    .article p:first-of-type {
+      font-size: 20px;
+      color: #6a1b9a;
+    }
+
+    /* ===== 9. Not ===== */
+    .tags span {
+      display: inline-block;
+      padding: 5px 12px;
+      margin-right: 5px;
+      border-radius: 15px;
+    }
+    .tags span:not(.special) {
+      background-color: #ddd;
+    }
+    .tags span.special {
+      background-color: gold;
+    }
+
+    /* ===== 10. Empty ===== */
+    .small-box {
+      display: inline-block;
+      vertical-align: top;         /* keeps the boxes in line */
+      min-width: 100px;
+      height: 40px;
+      line-height: 40px;
+      text-align: center;
+      margin-right: 10px;
+      background-color: #c8e6c9;
+    }
+    .small-box:empty {
+      background-color: #ffcdd2;
+      border: 2px dashed red;
+    }
+
+    /* ===== 11. Target ===== */
+    .message {
+      padding: 10px;
+      border: 1px solid #999;
+      margin-top: 10px;
+    }
+    .message:target {
+      background-color: #fff3b0;
+      border: 3px solid orange;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>CSS Pseudo-classes</h1>
+
+  <section>
+    <p>A <strong>pseudo-class</strong> styles an element when it is in a
+       particular <em>state</em> or <em>position</em>. It is written with a colon:</p>
+    <p><code>selector:pseudo-class { property: value; }</code></p>
+  </section>
+
+  <section>
+    <h2>1. :link, :visited, :hover, :active</h2>
+    <p>Try it: point at the link, then press and hold the mouse button on it.</p>
+    <a class="demo-link" href="https://www.w3.org/Style/CSS/" target="_blank">
+      Visit the W3C CSS page
+    </a>
+  </section>
+
+  <section>
+    <h2>2. :hover and :active on a button</h2>
+    <p>Try it: point at the button, then click it.</p>
+    <button type="button" class="demo-button">Click Me</button>
+  </section>
+
+  <section>
+    <h2>3. :focus</h2>
+    <p>Try it: click inside a box, or press the <code>Tab</code> key.</p>
+    <input type="text" class="focus-box" placeholder="Your name">
+    <input type="text" class="focus-box" placeholder="Your city">
+  </section>
+
+  <section>
+    <h2>4. :checked</h2>
+    <p>Try it: select the options.</p>
+    <div>
+      <input type="checkbox" id="html">
+      <label for="html">I know HTML</label>
+    </div>
+    <div>
+      <input type="checkbox" id="css">
+      <label for="css">I know CSS</label>
+    </div>
+    <div>
+      <input type="radio" name="year" id="year1">
+      <label for="year1">First year</label>
+    </div>
+    <div>
+      <input type="radio" name="year" id="year2">
+      <label for="year2">Second year</label>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. :enabled and :disabled</h2>
+    <p>You can type in the first box, but not in the second.</p>
+    <input type="text" class="state-box" placeholder="Enabled">
+    <input type="text" class="state-box" placeholder="Disabled" disabled>
+  </section>
+
+  <section>
+    <h2>6. :required, :valid and :invalid</h2>
+    <p>Try it: type an email address such as <code>student@example.com</code>.
+       The border changes from red to green.</p>
+    <input type="email" class="check-box" placeholder="Enter your email" required>
+  </section>
+
+  <section>
+    <h2>7. :first-child, :last-child and :nth-child()</h2>
+    <p>First item is green, last item is red, third item is underlined.</p>
+    <ul class="fruit-list">
+      <li>Apple</li>
+      <li>Banana</li>
+      <li>Mango</li>
+      <li>Orange</li>
+      <li>Grapes</li>
+    </ul>
+
+    <p><code>:nth-child(odd)</code> and <code>:nth-child(even)</code> give
+       striped rows. Point at a row to see <code>:hover</code>.</p>
+    <table>
+      <thead>
+        <tr><th>Roll No.</th><th>Name</th><th>Marks</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Asha</td><td>85</td></tr>
+        <tr><td>2</td><td>Ravi</td><td>78</td></tr>
+        <tr><td>3</td><td>Meena</td><td>92</td></tr>
+        <tr><td>4</td><td>John</td><td>74</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>8. :first-of-type</h2>
+    <div class="article">
+      <h3>My Article</h3>
+      <p>This is the first paragraph, so it looks different.</p>
+      <p>This is the second paragraph.</p>
+      <p>This is the third paragraph.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>9. :not()</h2>
+    <p>Every tag <em>without</em> the class <code>special</code> is gray.</p>
+    <div class="tags">
+      <span>HTML</span>
+      <span class="special">CSS</span>
+      <span>JavaScript</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>10. :empty</h2>
+    <p>The box with no content gets a red dashed border.</p>
+    <div class="small-box">Has text</div>
+    <div class="small-box"></div>
+  </section>
+
+  <section>
+    <h2>11. :target</h2>
+    <p>Try it: click a link to highlight the matching box.</p>
+    <a href="#box1">Show Box 1</a> |
+    <a href="#box2">Show Box 2</a>
+    <div class="message" id="box1">This is Box 1.</div>
+    <div class="message" id="box2">This is Box 2.</div>
+  </section>
+
+</body>
+</html>
