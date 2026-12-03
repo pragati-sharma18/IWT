@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attribute Selectors</title>
+
+    <style>
+        input[type="text"] {
+            border: 2px solid blue;
+            padding: 8px;
+        }
+
+        input[type="email"] {
+            border: 2px solid green;
+            padding: 8px;
+        }
+
+        a[target="_blank"] {
+            color: red;
+            font-weight: bold;
+        }
+
+        a[href^="https"] {
+            background-color: lightyellow;
+        }
+
+        a[href$=".pdf"] {
+            color: purple;
+        }
+
+        a[href*="college"] {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>CSS Attribute Selectors</h2>
+
+    <form>
+        <input type="text" placeholder="Enter Name">
+        <br><br>
+
+        <input type="email" placeholder="Enter Email">
+    </form>
+
+    <h3>Useful Links</h3>
+
+    <a href="https://example.com" target="_blank">
+        External Website
+    </a>
+
+    <br><br>
+
+    <a href="notes.pdf">Download Notes</a>
+
+    <br><br>
+
+    <a href="college.html">College Website</a>
+
+</body>
+</html>
