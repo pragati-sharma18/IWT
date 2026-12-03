@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CSS Counters</title>
+<style>
+ol {
+    counter-reset: section;
+    list-style: none;
+}
+li {
+    counter-increment: section;
+    padding: 10px;
+}
+li::before {
+    content: "Step " counter(section) ": ";
+    color: teal;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+<h2>Steps to Create a Webpage</h2>
+<ol>
+    <li>Open a text editor</li>
+    <li>Write HTML structure</li>
+    <li>Add CSS styling</li>
+    <li>Save the file</li>
+    <li>Open it in a browser</li>
+</ol>
+</body>
+</html>
